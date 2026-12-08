@@ -1,0 +1,64 @@
+{
+  "date": "2026-12-08",
+  "scope": "host-entry-ability-kit-mock",
+  "passed": 7,
+  "total": 7,
+  "cases": [
+    {
+      "id": "S01",
+      "title": "正常启动与页面加载顺序",
+      "input": "真实 EntryAbility + 正常窗口 Mock；手动触发成功回调",
+      "expected": "先 loadContent，成功回调后才获取窗口并设置背景和系统栏；不抛异常",
+      "actual": "页面先加载；成功后背景与系统栏各设置 1 次",
+      "passed": true
+    },
+    {
+      "id": "S02",
+      "title": "等待加载时不接触窗口样式",
+      "input": "loadContent 回调保持待定，等待异步任务",
+      "expected": "loadContent 已调用；窗口获取与样式 API 均未调用",
+      "actual": "等待回调期间仅调用 loadContent",
+      "passed": true
+    },
+    {
+      "id": "S03",
+      "title": "背景样式同步异常不阻断页面",
+      "input": "成功回调后 setWindowBackgroundColor 抛出 This window state is abnormal.",
+      "expected": "页面已加载；异常被记录且不逃逸",
+      "actual": "loadContent 已调用；窗口异常被捕获并记录",
+      "passed": true
+    },
+    {
+      "id": "S04",
+      "title": "系统栏样式同步异常被捕获",
+      "input": "成功回调后 setWindowSystemBarProperties 同步抛错",
+      "expected": "页面加载成功；错误不会逃出回调",
+      "actual": "系统栏同步错误被记录，未阻止页面加载",
+      "passed": true
+    },
+    {
+      "id": "S05",
+      "title": "系统栏异步拒绝被处理",
+      "input": "setWindowSystemBarProperties 返回 rejected Promise",
+      "expected": "异步错误被记录；无 unhandledRejection",
+      "actual": "系统栏 Promise 拒绝已处理，无未捕获拒绝",
+      "passed": true
+    },
+    {
+      "id": "S06",
+      "title": "获取主窗口异常被处理",
+      "input": "成功回调后窗口获取 API 抛错",
+      "expected": "已调用页面加载；无样式操作；窗口获取失败被记录",
+      "actual": "页面加载不受影响，窗口获取错误被记录",
+      "passed": true
+    },
+    {
+      "id": "S07",
+      "title": "页面加载失败不执行样式",
+      "input": "loadContent 回调返回 code=1001、message=Mock load failure",
+      "expected": "记录加载错误；不获取窗口、不设置样式",
+      "actual": "加载错误 1001 已记录，未执行任何窗口样式",
+      "passed": true
+    }
+  ]
+}

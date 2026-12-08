@@ -1,0 +1,16 @@
+{
+  "string": [
+    {
+      "name": "module_desc",
+      "value": "星际小屋太空生活舱仿真系统"
+    },
+    {
+      "name": "EntryAbility_desc",
+      "value": "在浩瀚宇宙里照顾好自己的小小日常"
+    },
+    {
+      "name": "EntryAbility_label",
+      "value": "星际小屋"
+    }
+  ]
+}

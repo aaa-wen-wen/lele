@@ -1,0 +1,143 @@
+{
+  "date": "2026-12-08",
+  "passed": 15,
+  "total": 15,
+  "scope": "host-exploration-domain-and-save-migration",
+  "cases": [
+    {
+      "id": "E01",
+      "kind": "正常",
+      "title": "新旅程初始化",
+      "input": "fresh()",
+      "expected": "地球、中心位置、已访问地球一次、计数为零",
+      "actual": "{\"destination\":\"earth\",\"spot\":\"center\",\"visited\":[\"earth\"],\"interactions\":0,\"steps\":0,\"message\":\"嗨，我是小航。点点我，或者选个位置，我们一起逛逛小屋吧！\"}",
+      "passed": true
+    },
+    {
+      "id": "E02",
+      "kind": "正常",
+      "title": "到达五个交互位置",
+      "input": "按 center/window/garden/rest/console 移动",
+      "expected": "每个有效位置可到达，返回相应对话，位置改变才增加次数",
+      "actual": "最后位置=console，移动=4次",
+      "passed": true
+    },
+    {
+      "id": "E03",
+      "kind": "正常",
+      "title": "对话轮换与位置语境",
+      "input": "工作台连续交流三次",
+      "expected": "问候、供氧规则知识、移动提示依次出现",
+      "actual": "收到你的招呼啦！我是小航，今天也很高兴和你一起住在星际小屋。 / 如果氧气太低，呼吸守护规则会自动开启供氧。可以用缺氧演练检查它哦！ / 想去哪里就点一点舱内位置。我可以去舷窗、植物旁、休息区和工作台等你。",
+      "passed": true
+    },
+    {
+      "id": "E04",
+      "kind": "正常",
+      "title": "目的地知识切换",
+      "input": "火星舷窗第2次对话",
+      "expected": "对话包含火星知识；月球明确为卫星",
+      "actual": "火星表面的铁氧化物让它呈现红色。它的奥林帕斯山是太阳系最高的火山之一。",
+      "passed": true
+    },
+    {
+      "id": "E05",
+      "kind": "边界",
+      "title": "重复到访不重复计数",
+      "input": "地球→月球→火星→土星→火星",
+      "expected": "已访问目的地为4个唯一项，当前火星",
+      "actual": "earth、moon、mars、saturn",
+      "passed": true
+    },
+    {
+      "id": "E06",
+      "kind": "异常",
+      "title": "无效目的地不会改存档",
+      "input": "travel(state,pluto)",
+      "expected": "返回错误，原状态完全不变",
+      "actual": "这个目的地还未开放，先选一颗已知星球吧。",
+      "passed": true
+    },
+    {
+      "id": "E07",
+      "kind": "异常",
+      "title": "无效移动不会改存档",
+      "input": "move(state,outside)",
+      "expected": "返回错误，原状态完全不变",
+      "actual": "这个位置还不能到达，换个舱内位置试试吧。",
+      "passed": true
+    },
+    {
+      "id": "E08",
+      "kind": "边界",
+      "title": "路线包含有效末端并限制场景范围",
+      "input": "全部25个 from/to 组合",
+      "expected": "原地无路径；异地路径落在0..1内并以目标结束",
+      "actual": "20条不同位置路线有效",
+      "passed": true
+    },
+    {
+      "id": "E09",
+      "kind": "边界",
+      "title": "休息区经过通道避开家具",
+      "input": "route(rest,window)",
+      "expected": "包含 aisle 和 center，再到 window",
+      "actual": "aisle → center → window",
+      "passed": true
+    },
+    {
+      "id": "E10",
+      "kind": "异常",
+      "title": "无效与原地路线",
+      "input": "未知起点、终点、center→center",
+      "expected": "返回空路线",
+      "actual": "全部返回 []",
+      "passed": true
+    },
+    {
+      "id": "E11",
+      "kind": "持久化",
+      "title": "旧版v1存档迁移",
+      "input": "已有舱内数据且不包含 exploration",
+      "expected": "原有状态保留，添加默认探索状态",
+      "actual": "氧气20.7%、暂停状态保留，探索初始化为地球",
+      "passed": true
+    },
+    {
+      "id": "E12",
+      "kind": "持久化",
+      "title": "探索完整保存恢复",
+      "input": "旅行到土星、植物旁交流，整舱JSON保存恢复",
+      "expected": "目的地、位置、足迹、对话与计数一致",
+      "actual": "{\"destination\":\"saturn\",\"spot\":\"garden\",\"visited\":[\"earth\",\"saturn\"],\"interactions\":1,\"steps\":1,\"message\":\"收到你的招呼啦！我是小航，今天也很高兴和你一起住在星际小屋。\"}",
+      "passed": true
+    },
+    {
+      "id": "E13",
+      "kind": "异常",
+      "title": "损坏探索字段降级",
+      "input": "未知目的地/位置、NaN计数、无效访问记录与超长对话",
+      "expected": "回退有效位置、计数归零、访问去重、对话最多160字",
+      "actual": "地球/中心，访问=[earth,moon]，计数=0，对话160字",
+      "passed": true
+    },
+    {
+      "id": "E14",
+      "kind": "边界",
+      "title": "计数限幅与整数化",
+      "input": "steps=99999999 interactions=3.9",
+      "expected": "步数最多1000000；交流次数向下取整",
+      "actual": "steps=1000000，interactions=3，visited=earth,mars",
+      "passed": true
+    },
+    {
+      "id": "E15",
+      "kind": "异常",
+      "title": "缺失与非对象探索存档",
+      "input": "undefined/null/string/number",
+      "expected": "返回完整默认探索状态",
+      "actual": "4类缺失或错误结构均回退默认值",
+      "passed": true
+    }
+  ]
+}
