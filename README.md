@@ -8,11 +8,9 @@
 
 ## 虚拟手机全流程演示
 
-**[下载完整演示视频 MP4](https://github.com/aaa-wen-wen/lele/raw/refs/heads/main/docs/demo/little-orbit.mp4)**　·　[查看仓库中的视频文件](docs/demo/little-orbit.mp4)　·　约 2 分 11 秒　·　中文画面讲解
+![从虚拟手机桌面打开星际小屋，和小航看星星，演练缺氧并重启恢复进度](docs/demo/walkthrough.webp)
 
-[![从虚拟手机桌面打开星际小屋，和小航看星星，演练缺氧并重启恢复进度](docs/demo/walkthrough.webp)](https://github.com/aaa-wen-wen/lele/raw/refs/heads/main/docs/demo/little-orbit.mp4)
-
-上方动图循环展示完整流程。右侧是 DevEco Studio 的 Huawei_Phone 模拟器实录，左侧是操作说明。视频按 1.25 倍速剪辑，下载后可暂停或拖动进度条。
+上方演示自动循环播放，全程约 2 分 11 秒。右侧是 DevEco Studio 的 Huawei_Phone 模拟器实录，左侧是中文操作说明。录屏以 1.25 倍速播放。
 
 | 时间 | 演示内容 |
 | --- | --- |
